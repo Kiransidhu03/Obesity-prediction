@@ -6,6 +6,10 @@ lifestyle and physiological data using a Random Forest machine learning model. B
 
 ---
 
+## Live Demo:
+https://sidhukiran.pythonanywhere.com/
+
+
 ## ✨ Features
 
 - **Authentication**: registration, login/logout, hashed passwords (Werkzeug), separate admin login
