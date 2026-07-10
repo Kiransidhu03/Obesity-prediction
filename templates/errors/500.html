@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Server Error{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <i class="fa-solid fa-server fa-3x text-danger mb-3"></i>
+  <h2 class="fw-bold">500 - Something Went Wrong</h2>
+  <p class="text-secondary">An unexpected error occurred. Please try again later.</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary mt-2">Go Home</a>
+</div>
+{% endblock %}

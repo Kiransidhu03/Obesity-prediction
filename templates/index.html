@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}AI Obesity Prediction System{% endblock %}
+{% block content %}
+<div class="hero-section">
+  <span class="badge badge-soft-success mb-3 px-3 py-2"><i class="fa-solid fa-robot me-1"></i>Powered by Machine Learning</span>
+  <h1>Know Your Health Risk Before It Knows You</h1>
+  <p class="lead text-secondary mx-auto" style="max-width: 640px;">
+    Our AI-powered system analyzes your lifestyle, diet, and physical activity to predict obesity risk
+    and provide personalized health recommendations &mdash; instantly.
+  </p>
+  <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg px-4"><i class="fa-solid fa-notes-medical me-2"></i>Start Prediction</a>
+    {% else %}
+      <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4"><i class="fa-solid fa-user-plus me-2"></i>Get Started Free</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-4"><i class="fa-solid fa-right-to-bracket me-2"></i>Login</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4 mt-4">
+  <div class="col-md-4">
+    <div class="stat-card h-100">
+      <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+      <h5>AI-Powered Predictions</h5>
+      <p class="text-secondary mb-0">Random Forest machine learning model trained on lifestyle and physiological data delivers accurate obesity category predictions with confidence scores.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card h-100">
+      <div class="feature-icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+      <h5>Personalized Recommendations</h5>
+      <p class="text-secondary mb-0">Get tailored diet, exercise, and hydration recommendations based on your specific health profile and risk level.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card h-100">
+      <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <h5>Track Your Progress</h5>
+      <p class="text-secondary mb-0">Save every prediction, review your history, filter by date, and export professional PDF/Excel reports anytime.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-2 align-items-center">
+  <div class="col-lg-6">
+    <h3 class="fw-bold mb-3">How It Works</h3>
+    <ol class="list-group list-group-numbered">
+      <li class="list-group-item border-0 bg-transparent">Create a free account and log in securely.</li>
+      <li class="list-group-item border-0 bg-transparent">Fill in your age, height, weight, diet, and lifestyle details.</li>
+      <li class="list-group-item border-0 bg-transparent">Our trained ML model instantly predicts your obesity category.</li>
+      <li class="list-group-item border-0 bg-transparent">Receive risk level, BMI, and personalized health recommendations.</li>
+      <li class="list-group-item border-0 bg-transparent">Track history and export detailed reports whenever you need.</li>
+    </ol>
+  </div>
+  <div class="col-lg-6">
+    <div class="stat-card">
+      <h5 class="mb-3"><i class="fa-solid fa-shield-heart me-2 text-primary"></i>Why It Matters</h5>
+      <p class="text-secondary">Obesity is linked to diabetes, cardiovascular disease, and other chronic conditions. Early awareness enables proactive lifestyle changes. This tool is for educational and informational purposes and does not replace professional medical advice.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

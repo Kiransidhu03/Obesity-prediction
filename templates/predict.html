@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}New Prediction - ObesityAI{% endblock %}
+{% block content %}
+
+<div id="loadingOverlay">
+  <div class="spinner-border text-primary" style="width:3rem;height:3rem;" role="status"></div>
+  <p class="mt-3 fw-semibold">Analyzing your health data...</p>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <div class="stat-card">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h4 class="fw-bold mb-0"><i class="fa-solid fa-notes-medical text-primary me-2"></i>Health &amp; Lifestyle Assessment</h4>
+        <div class="bmi-preview-box text-end d-none">
+          <small class="text-secondary d-block">Live BMI</small>
+          <span class="fw-bold text-primary fs-5" id="bmiPreview">--</span>
+        </div>
+      </div>
+      <p class="text-secondary">Fill in accurate details for the most reliable AI prediction.</p>
+      <hr>
+
+      <form method="POST" id="predictForm" novalidate>
+        {{ form.hidden_tag() }}
+
+        <h6 class="fw-bold text-primary mt-2 mb-3"><i class="fa-solid fa-user me-2"></i>Basic Information</h6>
+        <div class="row g-3">
+          <div class="col-md-4">
+            {{ form.age.label(class="form-label") }}
+            {{ form.age(class="form-control" + (" is-invalid" if form.age.errors else "")) }}
+            {% for e in form.age.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            {{ form.gender.label(class="form-label") }}
+            {{ form.gender(class="form-select") }}
+          </div>
+          <div class="col-md-4"></div>
+          <div class="col-md-4">
+            {{ form.height.label(class="form-label") }}
+            <div class="input-group">
+              {{ form.height(class="form-control" + (" is-invalid" if form.height.errors else ""), id="height") }}
+              <span class="input-group-text">cm</span>
+            </div>
+            {% for e in form.height.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            {{ form.weight.label(class="form-label") }}
+            <div class="input-group">
+              {{ form.weight(class="form-control" + (" is-invalid" if form.weight.errors else ""), id="weight") }}
+              <span class="input-group-text">kg</span>
+            </div>
+            {% for e in form.weight.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            {{ form.family_history.label(class="form-label") }}
+            {{ form.family_history(class="form-select") }}
+          </div>
+        </div>
+
+        <h6 class="fw-bold text-primary mt-4 mb-3"><i class="fa-solid fa-utensils me-2"></i>Diet &amp; Nutrition</h6>
+        <div class="row g-3">
+          <div class="col-md-4">
+            {{ form.favc.label(class="form-label") }}
+            {{ form.favc(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.fcvc.label(class="form-label") }}
+            {{ form.fcvc(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.ncp.label(class="form-label") }}
+            {{ form.ncp(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.caec.label(class="form-label") }}
+            {{ form.caec(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.daily_calories.label(class="form-label") }}
+            {{ form.daily_calories(class="form-control" + (" is-invalid" if form.daily_calories.errors else "")) }}
+            {% for e in form.daily_calories.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            {{ form.fastfood_per_week.label(class="form-label") }}
+            {{ form.fastfood_per_week(class="form-control" + (" is-invalid" if form.fastfood_per_week.errors else "")) }}
+            {% for e in form.fastfood_per_week.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            {{ form.ch2o.label(class="form-label") }}
+            {{ form.ch2o(class="form-control" + (" is-invalid" if form.ch2o.errors else "")) }}
+            {% for e in form.ch2o.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            {{ form.scc.label(class="form-label") }}
+            {{ form.scc(class="form-select") }}
+          </div>
+        </div>
+
+        <h6 class="fw-bold text-primary mt-4 mb-3"><i class="fa-solid fa-person-walking me-2"></i>Lifestyle &amp; Habits</h6>
+        <div class="row g-3">
+          <div class="col-md-4">
+            {{ form.faf.label(class="form-label") }}
+            {{ form.faf(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.tue.label(class="form-label") }}
+            {{ form.tue(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.sleep_hours.label(class="form-label") }}
+            {{ form.sleep_hours(class="form-control" + (" is-invalid" if form.sleep_hours.errors else "")) }}
+            {% for e in form.sleep_hours.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            {{ form.smoke.label(class="form-label") }}
+            {{ form.smoke(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.calc.label(class="form-label") }}
+            {{ form.calc(class="form-select") }}
+          </div>
+          <div class="col-md-4">
+            {{ form.mtrans.label(class="form-label") }}
+            {{ form.mtrans(class="form-select") }}
+          </div>
+        </div>
+
+        <div class="d-grid mt-4">
+          {{ form.submit(class="btn btn-primary btn-lg") }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - ObesityAI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div>
+    <h3 class="fw-bold mb-0">Welcome, {{ current_user.full_name }} 👋</h3>
+    <p class="text-secondary mb-0">Here's an overview of your health predictions.</p>
+  </div>
+  <a href="{{ url_for('predict') }}" class="btn btn-primary"><i class="fa-solid fa-plus me-1"></i>New Prediction</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <div class="icon-wrap bg-grad-blue mb-3"><i class="fa-solid fa-users"></i></div>
+      <h6 class="text-secondary mb-1">Total Platform Users</h6>
+      <h3 class="fw-bold mb-0">{{ total_users }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <div class="icon-wrap bg-grad-green mb-3"><i class="fa-solid fa-file-medical"></i></div>
+      <h6 class="text-secondary mb-1">Your Predictions</h6>
+      <h3 class="fw-bold mb-0">{{ total_predictions }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <div class="icon-wrap bg-grad-orange mb-3"><i class="fa-solid fa-weight-scale"></i></div>
+      <h6 class="text-secondary mb-1">Average BMI</h6>
+      <h3 class="fw-bold mb-0">{{ avg_bmi }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card">
+      <div class="icon-wrap bg-grad-red mb-3"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h6 class="text-secondary mb-1">High-Risk Results</h6>
+      <h3 class="fw-bold mb-0">{{ high_risk_count }}</h3>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-6">
+    <div class="stat-card h-100">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-pie me-2 text-primary"></i>Prediction Category Distribution</h6>
+      <canvas id="categoryChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="stat-card h-100">
+      <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-column me-2 text-primary"></i>BMI Statistics</h6>
+      <canvas id="bmiChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-12">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0"><i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i>Recent Predictions</h6>
+        <a href="{{ url_for('history') }}" class="small">View all &rarr;</a>
+      </div>
+      {% if recent %}
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Date</th><th>BMI</th><th>Category</th><th>Risk</th><th>Confidence</th><th></th></tr></thead>
+          <tbody>
+          {% for p in recent %}
+            <tr>
+              <td>{{ p.created_at.strftime('%b %d, %Y') }}</td>
+              <td>{{ p.bmi }}</td>
+              <td>{{ p.predicted_category | nice }}</td>
+              <td><span class="badge badge-soft-{{ risk_badge(p.risk_level) }}">{{ p.risk_level }}</span></td>
+              <td>{{ p.confidence }}%</td>
+              <td><a href="{{ url_for('result', prediction_id=p.id) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-secondary mb-0">No predictions yet. <a href="{{ url_for('predict') }}">Create your first prediction</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function loadChart(url, elId, type, colors) {
+  const res = await fetch(url);
+  const data = await res.json();
+  new Chart(document.getElementById(elId), {
+    type: type,
+    data: {
+      labels: data.labels,
+      datasets: [{ data: data.values, backgroundColor: colors, borderWidth: 1 }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+  });
+}
+loadChart("{{ url_for('chart_category_distribution') }}", "categoryChart", "doughnut",
+  ['#0d6efd','#20c997','#ffc107','#fd7e14','#dc3545','#6f42c1','#0dcaf0']);
+loadChart("{{ url_for('chart_bmi_stats') }}", "bmiChart", "bar",
+  ['#0dcaf0','#20c997','#ffc107','#dc3545']);
+</script>
+{% endblock %}

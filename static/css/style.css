@@ -1,0 +1,185 @@
+/* ==========================================================
+   AI Obesity Prediction System - Custom Stylesheet
+   Professional medical theme, light/dark mode, animations
+   ========================================================== */
+
+:root {
+  --brand-primary: #0d6efd;
+  --brand-teal: #0dcaf0;
+  --brand-green: #20c997;
+  --brand-danger: #dc3545;
+  --brand-warning: #ffc107;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-soft: 0 6px 24px rgba(13, 110, 253, 0.08);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #f4f8ff 0%, #eef3fb 100%);
+  transition: background-color .3s ease, color .3s ease;
+}
+
+[data-bs-theme="dark"] body {
+  background: linear-gradient(180deg, #0b1220 0%, #0e1626 100%);
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(13, 110, 253, 0.08);
+}
+[data-bs-theme="dark"] .app-navbar {
+  background: rgba(14, 22, 38, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.navbar-brand {
+  color: var(--brand-primary) !important;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Cards ---------- */
+.card, .stat-card, .glass-card {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.stat-card {
+  background: #fff;
+  padding: 1.5rem;
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: fadeInUp .5s ease both;
+}
+[data-bs-theme="dark"] .stat-card { background: #121c2e; }
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(13, 110, 253, 0.15);
+}
+
+.stat-card .icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.bg-grad-blue   { background: linear-gradient(135deg, #0d6efd, #4facfe); }
+.bg-grad-green  { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.bg-grad-orange { background: linear-gradient(135deg, #f7971e, #ffd200); }
+.bg-grad-red    { background: linear-gradient(135deg, #ee0979, #ff6a00); }
+.bg-grad-purple { background: linear-gradient(135deg, #7f00ff, #e100ff); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Hero (landing page) ---------- */
+.hero-section {
+  padding: 5rem 1rem;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at top left, rgba(13,110,253,.12), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(32,201,151,.12), transparent 60%);
+}
+[data-bs-theme="dark"] .hero-section {
+  background: radial-gradient(circle at top left, rgba(13,110,253,.18), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(32,201,151,.15), transparent 60%);
+}
+.hero-section h1 {
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.feature-icon {
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(13,110,253,.1);
+  color: var(--brand-primary);
+  font-size: 1.4rem;
+  margin-bottom: .75rem;
+}
+
+/* ---------- Forms ---------- */
+.auth-card {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+[data-bs-theme="dark"] .auth-card { background: #121c2e; }
+
+.form-control, .form-select {
+  border-radius: var(--radius-md);
+  padding: .6rem .9rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+}
+
+/* ---------- Prediction result ---------- */
+.result-hero {
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(13,110,253,.08), rgba(32,201,151,.08));
+}
+.bmi-gauge {
+  font-size: 3rem;
+  font-weight: 800;
+}
+.risk-badge {
+  font-size: .9rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+}
+.rec-list li { margin-bottom: .5rem; }
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-primary), #4facfe);
+  border: none;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+/* ---------- Table ---------- */
+.table-responsive { border-radius: var(--radius-md); overflow: hidden; }
+
+/* ---------- Loading spinner overlay ---------- */
+#loadingOverlay {
+  position: fixed; inset: 0;
+  background: rgba(255,255,255,.75);
+  display: none;
+  align-items: center; justify-content: center;
+  flex-direction: column;
+  z-index: 2000;
+}
+[data-bs-theme="dark"] #loadingOverlay { background: rgba(11,18,32,.85); }
+
+/* ---------- Footer ---------- */
+.app-footer {
+  color: #6c757d;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+[data-bs-theme="dark"] .app-footer { border-top: 1px solid rgba(255,255,255,.06); }
+
+/* ---------- Misc ---------- */
+.badge-soft-success { background: rgba(32,201,151,.15); color: #0f9d75; }
+.badge-soft-warning { background: rgba(255,193,7,.18); color: #a67c00; }
+.badge-soft-danger  { background: rgba(220,53,69,.15); color: #c0293a; }
+
+@media (max-width: 576px) {
+  .hero-section { padding: 3rem 1rem; }
+  .auth-card { padding: 1.5rem; }
+}

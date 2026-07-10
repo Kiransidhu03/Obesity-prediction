@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Manage Users - ObesityAI{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4"><i class="fa-solid fa-users text-primary me-2"></i>Manage Users</h4>
+
+<div class="stat-card">
+  <div class="mb-3">
+    <input type="text" id="userSearch" class="form-control" placeholder="Search users by name, email, or username...">
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0" id="usersTable">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Username</th><th>Joined</th><th>Predictions</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.created_at.strftime('%b %d, %Y') }}</td>
+          <td>{{ u.predictions | length }}</td>
+          <td>
+            {% if u.is_active_flag %}
+              <span class="badge badge-soft-success">Active</span>
+            {% else %}
+              <span class="badge badge-soft-danger">Disabled</span>
+            {% endif %}
+          </td>
+          <td class="d-flex gap-1">
+            <form method="POST" action="{{ url_for('admin_toggle_user', user_id=u.id) }}">
+              <button class="btn btn-sm btn-outline-warning" title="Enable/Disable">
+                <i class="fa-solid fa-power-off"></i>
+              </button>
+            </form>
+            <form method="POST" action="{{ url_for('admin_delete_user', user_id=u.id) }}" onsubmit="return confirm('Delete this user and all their data?');">
+              <button class="btn btn-sm btn-outline-danger" title="Delete">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-secondary">No users registered yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>filterTable('userSearch', 'usersTable');</script>
+{% endblock %}

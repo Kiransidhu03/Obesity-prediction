@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+venv/
+.env
+obesity_system.db
+*.db
+.DS_Store

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - ObesityAI{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4"><i class="fa-solid fa-shield-halved text-primary me-2"></i>Admin Dashboard</h4>
+
+<div class="row g-4">
+  <div class="col-sm-6 col-lg-4">
+    <div class="stat-card">
+      <div class="icon-wrap bg-grad-blue mb-3"><i class="fa-solid fa-users"></i></div>
+      <h6 class="text-secondary mb-1">Total Registered Users</h6>
+      <h3 class="fw-bold mb-0">{{ total_users }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="stat-card">
+      <div class="icon-wrap bg-grad-green mb-3"><i class="fa-solid fa-file-medical"></i></div>
+      <h6 class="text-secondary mb-1">Total Predictions Made</h6>
+      <h3 class="fw-bold mb-0">{{ total_predictions }}</h3>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="stat-card">
+      <div class="icon-wrap bg-grad-red mb-3"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h6 class="text-secondary mb-1">High-Risk Predictions</h6>
+      <h3 class="fw-bold mb-0">{{ high_risk }}</h3>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-4">
+    <div class="stat-card h-100">
+      <h6 class="fw-bold mb-3">Gender Comparison</h6>
+      <canvas id="genderChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="stat-card h-100">
+      <h6 class="fw-bold mb-3">Age Distribution</h6>
+      <canvas id="ageChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="stat-card h-100">
+      <h6 class="fw-bold mb-3">Monthly Prediction Trend</h6>
+      <canvas id="trendChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="stat-card mt-4">
+  <h6 class="fw-bold mb-3"><i class="fa-solid fa-list-check me-2 text-primary"></i>Recent Activity Logs</h6>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0">
+      <thead><tr><th>Time</th><th>User</th><th>Action</th><th>IP</th></tr></thead>
+      <tbody>
+      {% for log in recent_logs %}
+        <tr>
+          <td>{{ log.created_at.strftime('%b %d, %Y %H:%M') }}</td>
+          <td>{{ log.user.username if log.user else 'N/A' }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.ip_address }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="text-secondary">No activity logged yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function loadChart(url, elId, type, colors, opts={}) {
+  const res = await fetch(url);
+  const data = await res.json();
+  new Chart(document.getElementById(elId), {
+    type: type,
+    data: { labels: data.labels, datasets: [{ data: data.values, backgroundColor: colors }] },
+    options: Object.assign({ responsive: true, plugins: { legend: { position: 'bottom' } } }, opts)
+  });
+}
+loadChart("{{ url_for('chart_gender_comparison') }}", "genderChart", "pie", ['#0d6efd','#ff6b9d']);
+loadChart("{{ url_for('chart_age_distribution') }}", "ageChart", "bar", ['#20c997']);
+loadChart("{{ url_for('chart_monthly_trend') }}", "trendChart", "line", ['#fd7e14']);
+</script>
+{% endblock %}

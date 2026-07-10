@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - ObesityAI{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="text-center mb-4">
+    <i class="fa-solid fa-user-shield fa-2x text-primary mb-2"></i>
+    <h3 class="fw-bold">Admin Login</h3>
+    <p class="text-secondary">Restricted access &mdash; administrators only.</p>
+  </div>
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.username.label(class="form-label") }}
+      {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), autofocus=true) }}
+      {% for err in form.username.errors %}<div class="invalid-feedback">{{ err }}</div>{% endfor %}
+    </div>
+    <div class="mb-4">
+      {{ form.password.label(class="form-label") }}
+      {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else "")) }}
+      {% for err in form.password.errors %}<div class="invalid-feedback">{{ err }}</div>{% endfor %}
+    </div>
+    {{ form.submit(class="btn btn-primary w-100 py-2") }}
+  </form>
+  <p class="text-center mt-3 mb-0"><a href="{{ url_for('login') }}" class="text-secondary small">&larr; Back to user login</a></p>
+</div>
+{% endblock %}
